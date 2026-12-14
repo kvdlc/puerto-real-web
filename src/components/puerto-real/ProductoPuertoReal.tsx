@@ -49,7 +49,7 @@ export function ProductoPuertoReal() {
               numero="04"
               antetitulo="El producto"
               titulo="Tu casa, con cochera incluida"
-              texto="Puerto Real combina el lote con una vivienda desde 60 m². La cochera está incluida y el proyecto se desarrolla dentro del programa Techo Propio."
+              texto="Puerto Real combina el lote con una vivienda desde 60 m². La cochera está incluida y el proyecto se desarrolla dentro del programa Techo Propio, con beneficio del Fondo MiVivienda para los compradores."
             />
 
             <div className="mt-8 space-y-2.5">

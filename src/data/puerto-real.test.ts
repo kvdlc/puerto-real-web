@@ -103,10 +103,10 @@ describe('lotes de Puerto Real', () => {
 })
 
 describe('formatos de la moneda', () => {
-  it('formatea los precios en US$ sin decimales', () => {
-    expect(formatoMoneda(9900)).toBe('US$ 9.900')
-    expect(formatoMoneda(19585)).toBe('US$ 19.585')
-    expect(formatoMoneda(932774)).toBe('US$ 932.774')
+  it('formatea los precios en soles sin decimales', () => {
+    expect(formatoMoneda(9900)).toBe('S/ 9.900')
+    expect(formatoMoneda(19585)).toBe('S/ 19.585')
+    expect(formatoMoneda(932774)).toBe('S/ 932.774')
   })
 
   it('formatea superficies con dos decimales y m²', () => {

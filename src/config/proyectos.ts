@@ -10,8 +10,8 @@
  */
 
 export const MONEDA = {
-  codigo: 'USD',
-  simbolo: 'US$',
+  codigo: 'PEN',
+  simbolo: 'S/',
   locale: 'es-PE',
 } as const
 
@@ -84,7 +84,7 @@ export const PROYECTOS: Record<string, Proyecto> = {
     web: 'https://puertoreal.blis-corp.com',
     titulo: 'Puerto Real · Urbanización en preventa · 75 lotes en Pimentel, Chiclayo',
     descripcion:
-      'Puerto Real · Urbanización: 75 lotes en 4 manzanas sobre 4.932,00 m² en Pimentel, Chiclayo. Casas desde 60 m², cochera incluida y Proyecto Techo Propio. Preventa con precios desde US$ 9,900. Conoce el plano interactivo y reserva tu lote.',
+      'Puerto Real · Urbanización: 75 lotes en 4 manzanas sobre 4.932,00 m² en Pimentel, Chiclayo. Casas desde 60 m², cochera incluida y Proyecto Techo Propio con beneficio del Fondo MiVivienda. Preventa con precios desde S/ 9,900. Conoce el plano interactivo y reserva tu lote.',
     ubicacion: 'Pimentel, Chiclayo, Perú',
     ubicacionCorta: 'Pimentel, Chiclayo',
     distrito: 'Pimentel',
@@ -115,7 +115,7 @@ export const PROYECTOS: Record<string, Proyecto> = {
     seo: {
       titulo: 'Puerto Real · Urbanización en preventa · 75 lotes en Pimentel, Chiclayo',
       descripcion:
-        '75 lotes en 4 manzanas (4.932,00 m²) en preventa: Pimentel, Chiclayo. Casas desde 60 m², cochera incluida y Proyecto Techo Propio. Precios desde US$ 9,900. Plano interactivo, lotes disponibles y contacto directo.',
+        '75 lotes en 4 manzanas (4.932,00 m²) en preventa: Pimentel, Chiclayo. Casas desde 60 m², cochera incluida y Proyecto Techo Propio con beneficio del Fondo MiVivienda. Precios desde S/ 9,900. Plano interactivo, lotes disponibles y contacto directo.',
       keywords:
         'puerto real, urbanización puerto real, lotes pimentel, lotes chiclayo, preventa pimentel, terrenos chiclayo, techo propio, casas desde 60 m2, cochera incluida, blis corporation, mi primer hogar inmobiliaria, lotes lambayeque',
       imagen: `${IMG}/og.jpg`,
