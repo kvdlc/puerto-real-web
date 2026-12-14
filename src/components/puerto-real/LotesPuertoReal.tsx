@@ -237,7 +237,7 @@ export function LotesPuertoReal() {
           <div className="flex items-start gap-3 rounded-xl border border-pr-ambar/35 bg-pr-ambar-suave p-4">
             <Info className="mt-0.5 size-4 shrink-0 text-pr-ambar-texto" />
             <p className="text-xs leading-relaxed text-pr-texto/80">
-              <span className="font-bold text-pr-tinta">Precios de preventa en US$.</span> La forma
+              <span className="font-bold text-pr-tinta">Precios de preventa en soles (S/).</span> La forma
               de pago no está publicada: entrada, cuotas y plazo se coordinan con el equipo
               comercial. Los precios están sujetos a variación y disponibilidad.
             </p>
