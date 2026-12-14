@@ -11,9 +11,10 @@ const ENLACES = [
   { href: '#plano', label: 'Plano', numero: '02' },
   { href: '#lotes', label: 'Lotes y precios', numero: '03' },
   { href: '#producto', label: 'La casa', numero: '04' },
-  { href: '#galeria', label: 'Galería', numero: '05' },
-  { href: '#ubicacion', label: 'Ubicación', numero: '06' },
-  { href: '#contacto', label: 'Contacto', numero: '07' },
+  { href: '#mivivienda', label: 'MiVivienda', numero: '05' },
+  { href: '#galeria', label: 'Galería', numero: '06' },
+  { href: '#ubicacion', label: 'Ubicación', numero: '07' },
+  { href: '#contacto', label: 'Contacto', numero: '08' },
 ]
 
 /**

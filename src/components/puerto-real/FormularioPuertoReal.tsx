@@ -12,15 +12,28 @@ import {
 } from 'lucide-react'
 import { enviarLead } from '~/server/lead'
 import { trackLead } from '~/lib/analytics'
-import { componerMensajeLote } from '~/lib/lead'
+import { componerMensajeLote, componerMensajeMiVivienda } from '~/lib/lead'
 import { alSeleccionarLote } from '~/lib/lote-seleccionado'
 import { sitio, urlWhatsapp } from '~/data/site'
 import { LOTES_ORDENADOS, lotePorCodigo } from '~/data/puerto-real'
+import { INTERES_MIVIVIENDA, type InteresLead } from '~/data/mivivienda'
 import { formatoM2, formatoMoneda } from '~/lib/format'
 import { Button } from '~/components/ui/button'
 import { WhatsAppIcon } from '~/components/WhatsAppIcon'
 
 type Estado = 'idle' | 'enviando' | 'ok' | 'error'
+
+interface FormularioProps {
+  /** `mivivienda` marca el lead con `presupuesto: "MiVivienda"` y el interés en el mensaje. */
+  interes?: InteresLead
+  /** Prefijo de los `id` del formulario: permite dos instancias en la misma página. */
+  idPrefijo?: string
+  /** Sin selector de lote ni copy de reserva: solo asesoría. */
+  compacto?: boolean
+  titulo?: string
+  subtitulo?: string
+  textoBoton?: string
+}
 
 const CAMPO =
   'h-12 w-full rounded-xl border border-pr-linea bg-pr-papel/60 pl-10 pr-3.5 text-sm text-pr-tinta shadow-sm transition-all duration-200 placeholder:text-pr-texto/35 focus:border-pr-teal focus:bg-white focus:outline-none focus:ring-4 focus:ring-pr-teal/15'
@@ -31,8 +44,21 @@ const ETIQUETA =
 /**
  * Formulario de reserva en preventa. Envía el lead al CRM con
  * `proyecto: 'puerto-real'` y el lote elegido en el plano, si lo hay.
+ *
+ * La instancia de MiVivienda usa `interes="mivivienda"` y `compacto`: el lead
+ * llega marcado con `presupuesto: "MiVivienda"` y el prefijo
+ * `Interés: MiVivienda` en el mensaje.
  */
-export function FormularioPuertoReal() {
+export function FormularioPuertoReal({
+  interes = 'general',
+  idPrefijo = 'pr',
+  compacto = false,
+  titulo,
+  subtitulo,
+  textoBoton,
+}: FormularioProps = {}) {
+  const esMivivienda = interes === INTERES_MIVIVIENDA
+  const id = (campo: string) => `${idPrefijo}-${campo}`
   const [nombre, setNombre] = useState('')
   const [telefono, setTelefono] = useState('')
   const [email, setEmail] = useState('')
@@ -81,9 +107,17 @@ export function FormularioPuertoReal() {
           nombre: nombre.trim(),
           telefono: telefono.trim(),
           email: email.trim(),
-          presupuesto: lote ? `Lote ${lote}` : 'No definido',
+          presupuesto: esMivivienda
+            ? lote
+              ? `MiVivienda · Lote ${lote}`
+              : 'MiVivienda'
+            : lote
+              ? `Lote ${lote}`
+              : 'No definido',
           proyecto: 'puerto-real',
-          mensaje: componerMensajeLote(lote || null, mensaje),
+          mensaje: esMivivienda
+            ? componerMensajeMiVivienda(lote || null, mensaje)
+            : componerMensajeLote(lote || null, mensaje),
         },
       })
 
@@ -105,13 +139,22 @@ export function FormularioPuertoReal() {
     }
   }
 
-  const textoWhatsapp = [
-    'Hola 👋, quiero reservar un lote en preventa de Puerto Real · Urbanización.',
-    lote ? `Me interesa el lote ${lote}.` : '',
-    nombre ? `Soy ${nombre}.` : '',
-    telefono ? `Mi teléfono es ${telefono}.` : '',
-    mensaje ? `Mensaje: ${mensaje}.` : '',
-  ]
+  const textoWhatsapp = (esMivivienda
+    ? [
+        'Hola 👋, quiero que me asesoren con el Fondo MiVivienda para comprar mi lote en Puerto Real · Urbanización.',
+        lote ? `Me interesa el lote ${lote}.` : '',
+        nombre ? `Soy ${nombre}.` : '',
+        telefono ? `Mi teléfono es ${telefono}.` : '',
+        mensaje ? `Mensaje: ${mensaje}.` : '',
+      ]
+    : [
+        'Hola 👋, quiero reservar un lote en preventa de Puerto Real · Urbanización.',
+        lote ? `Me interesa el lote ${lote}.` : '',
+        nombre ? `Soy ${nombre}.` : '',
+        telefono ? `Mi teléfono es ${telefono}.` : '',
+        mensaje ? `Mensaje: ${mensaje}.` : '',
+      ]
+  )
     .filter(Boolean)
     .join(' ')
 
@@ -125,8 +168,9 @@ export function FormularioPuertoReal() {
           Gracias, {nombre.split(' ')[0] || 'gracias'}
         </p>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-pr-texto/75">
-          Recibimos tu solicitud{lote ? ` para el lote ${lote}` : ''}. El equipo comercial de Puerto
-          Real te contactará para coordinar la reserva y las cuotas.
+          {esMivivienda
+            ? 'Recibimos tu solicitud de asesoría MiVivienda. El equipo comercial de Puerto Real te contactará para revisar tu caso, los requisitos y el proceso de postulación.'
+            : `Recibimos tu solicitud${lote ? ` para el lote ${lote}` : ''}. El equipo comercial de Puerto Real te contactará para coordinar la reserva y las cuotas.`}
         </p>
         <Button asChild variant="wa" className="mx-auto mt-6 w-full max-w-xs">
           <a href={urlWhatsapp(textoWhatsapp)} target="_blank" rel="noopener noreferrer">
@@ -150,27 +194,30 @@ export function FormularioPuertoReal() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-display text-2xl uppercase leading-none text-pr-tinta">
-            Reserva tu lote
+            {titulo ?? (esMivivienda ? 'Asesoría MiVivienda' : 'Reserva tu lote')}
           </p>
           <p className="mt-1.5 text-sm text-pr-texto/70">
-            Déjanos tus datos y te contactamos con precios y cuotas.
+            {subtitulo ??
+              (esMivivienda
+                ? 'Déjanos tus datos y revisamos tu caso.'
+                : 'Déjanos tus datos y te contactamos con precios y cuotas.')}
           </p>
         </div>
         <span className="rounded-full bg-pr-ambar/20 px-2.5 py-1 font-body text-[9px] font-bold uppercase tracking-[0.08em] text-pr-ambar-texto">
-          Preventa
+          {esMivivienda ? 'MiVivienda' : 'Preventa'}
         </span>
       </div>
 
       <form onSubmit={enviar} className="mt-5 space-y-4">
         <div>
-          <label htmlFor="pr-nombre" className={ETIQUETA}>
+          <label htmlFor={id('nombre')} className={ETIQUETA}>
             <User className="size-3.5 text-pr-teal" />
             Nombre completo
           </label>
           <div className="relative">
             <User className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-pr-texto/30" />
             <input
-              id="pr-nombre"
+              id={id('nombre')}
               required
               minLength={2}
               maxLength={120}
@@ -185,14 +232,14 @@ export function FormularioPuertoReal() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="pr-telefono" className={ETIQUETA}>
+            <label htmlFor={id('telefono')} className={ETIQUETA}>
               <Phone className="size-3.5 text-pr-teal" />
               Teléfono
             </label>
             <div className="relative">
               <Phone className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-pr-texto/30" />
               <input
-                id="pr-telefono"
+                id={id('telefono')}
                 required
                 type="tel"
                 inputMode="tel"
@@ -206,7 +253,7 @@ export function FormularioPuertoReal() {
             </div>
           </div>
           <div>
-            <label htmlFor="pr-email" className={ETIQUETA}>
+            <label htmlFor={id('email')} className={ETIQUETA}>
               <Mail className="size-3.5 text-pr-teal" />
               Correo{' '}
               <span className="font-medium normal-case tracking-normal text-pr-texto/40">
@@ -216,7 +263,7 @@ export function FormularioPuertoReal() {
             <div className="relative">
               <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-pr-texto/30" />
               <input
-                id="pr-email"
+                id={id('email')}
                 type="email"
                 maxLength={160}
                 value={email}
@@ -229,42 +276,47 @@ export function FormularioPuertoReal() {
           </div>
         </div>
 
-        <div>
-          <label htmlFor="pr-lote" className={ETIQUETA}>
-            <span aria-hidden="true" className="flex size-3.5 items-center justify-center text-pr-teal">
-              ◆
-            </span>
-            Lote de interés{' '}
-            <span className="font-medium normal-case tracking-normal text-pr-texto/40">
-              (opcional)
-            </span>
-          </label>
-          <div className="relative">
-            <select
-              id="pr-lote"
-              value={lote}
-              onChange={(evento) => setLote(evento.target.value)}
-              className={`${CAMPO} appearance-none pr-10`}
-            >
-              <option value="">Selecciona un lote</option>
-              {LOTES_ORDENADOS.map((opcion) => (
-                <option key={opcion.codigo} value={opcion.codigo}>
-                  {opcion.codigo} · {formatoM2(opcion.area)} · {formatoMoneda(opcion.precio)}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-pr-texto/40" />
+        {!compacto ? (
+          <div>
+            <label htmlFor={id('lote')} className={ETIQUETA}>
+              <span
+                aria-hidden="true"
+                className="flex size-3.5 items-center justify-center text-pr-teal"
+              >
+                ◆
+              </span>
+              Lote de interés{' '}
+              <span className="font-medium normal-case tracking-normal text-pr-texto/40">
+                (opcional)
+              </span>
+            </label>
+            <div className="relative">
+              <select
+                id={id('lote')}
+                value={lote}
+                onChange={(evento) => setLote(evento.target.value)}
+                className={`${CAMPO} appearance-none pr-10`}
+              >
+                <option value="">Selecciona un lote</option>
+                {LOTES_ORDENADOS.map((opcion) => (
+                  <option key={opcion.codigo} value={opcion.codigo}>
+                    {opcion.codigo} · {formatoM2(opcion.area)} · {formatoMoneda(opcion.precio)}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-pr-texto/40" />
+            </div>
+            {loteElegido ? (
+              <p className="mt-1.5 text-[10px] text-pr-texto/55">
+                {loteElegido.codigo} · manzana {loteElegido.manzana} ·{' '}
+                {formatoM2(loteElegido.area)} · {formatoMoneda(loteElegido.precio)}
+              </p>
+            ) : null}
           </div>
-          {loteElegido ? (
-            <p className="mt-1.5 text-[10px] text-pr-texto/55">
-              {loteElegido.codigo} · manzana {loteElegido.manzana} · {formatoM2(loteElegido.area)} ·{' '}
-              {formatoMoneda(loteElegido.precio)}
-            </p>
-          ) : null}
-        </div>
+        ) : null}
 
         <div>
-          <label htmlFor="pr-mensaje" className={ETIQUETA}>
+          <label htmlFor={id('mensaje')} className={ETIQUETA}>
             <MessageSquare className="size-3.5 text-pr-teal" />
             Mensaje{' '}
             <span className="font-medium normal-case tracking-normal text-pr-texto/40">
@@ -272,10 +324,14 @@ export function FormularioPuertoReal() {
             </span>
           </label>
           <textarea
-            id="pr-mensaje"
+            id={id('mensaje')}
             value={mensaje}
             onChange={(evento) => setMensaje(evento.target.value)}
-            placeholder="Cuéntanos qué lote buscas y cuándo quieres visitarnos"
+            placeholder={
+              esMivivienda
+                ? 'Cuéntanos si ya tienes grupo familiar o si postulas al Nuevo Crédito Mivivienda'
+                : 'Cuéntanos qué lote buscas y cuándo quieres visitarnos'
+            }
             maxLength={900}
             rows={3}
             className={`${CAMPO} h-auto min-h-24 resize-none py-3 leading-relaxed`}
@@ -336,7 +392,8 @@ export function FormularioPuertoReal() {
           ) : (
             <>
               <Send className="size-4" />
-              Reserva tu lote en preventa
+              {textoBoton ??
+                (esMivivienda ? 'Quiero que me asesoren con MiVivienda' : 'Reserva tu lote en preventa')}
             </>
           )}
         </Button>

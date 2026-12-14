@@ -16,7 +16,7 @@ export function ServiciosPuertoReal() {
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <EncabezadoSeccion
             tono="oscuro"
-            numero="05"
+            numero="06"
             antetitulo="Servicios"
             titulo="Agua, luz y desagüe"
             texto="Los tres servicios básicos que el proyecto considera para las cuatro manzanas de la primera etapa."

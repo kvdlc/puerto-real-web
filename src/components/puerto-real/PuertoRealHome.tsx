@@ -4,6 +4,7 @@ import { ProyectoPuertoReal } from '~/components/puerto-real/ProyectoPuertoReal'
 import { PlanoPuertoReal } from '~/components/puerto-real/PlanoPuertoReal'
 import { LotesPuertoReal } from '~/components/puerto-real/LotesPuertoReal'
 import { ProductoPuertoReal } from '~/components/puerto-real/ProductoPuertoReal'
+import { MiViviendaPuertoReal } from '~/components/puerto-real/MiViviendaPuertoReal'
 import { ServiciosPuertoReal } from '~/components/puerto-real/ServiciosPuertoReal'
 import { GaleriaPuertoReal } from '~/components/puerto-real/GaleriaPuertoReal'
 import { UbicacionPuertoReal } from '~/components/puerto-real/UbicacionPuertoReal'
@@ -14,7 +15,7 @@ import { ContactoPuertoReal } from '~/components/puerto-real/ContactoPuertoReal'
  * Landing de preventa de Puerto Real · Urbanización.
  *
  * Orden comercial: presentación → proyecto → plano → lotes → producto →
- * servicios → galería → ubicación → desarrolladores → contacto.
+ * MiVivienda → servicios → galería → ubicación → desarrolladores → contacto.
  */
 export function PuertoRealHome() {
   return (
@@ -25,6 +26,7 @@ export function PuertoRealHome() {
       <PlanoPuertoReal />
       <LotesPuertoReal />
       <ProductoPuertoReal />
+      <MiViviendaPuertoReal />
       <ServiciosPuertoReal />
       <GaleriaPuertoReal />
       <UbicacionPuertoReal />

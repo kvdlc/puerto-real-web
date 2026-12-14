@@ -75,7 +75,7 @@ export function GaleriaPuertoReal() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <EncabezadoSeccion
-            numero="06"
+            numero="07"
             antetitulo="Galería"
             titulo="El proyecto en imágenes"
             texto="El aéreo de la urbanización, el entorno de Pimentel, el render de viviendas y las piezas del plano y del flyer. Toca una imagen para verla completa."

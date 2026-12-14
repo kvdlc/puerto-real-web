@@ -73,6 +73,11 @@ const jsonLd = {
     },
     { '@type': 'PropertyValue', name: 'Tipología', value: 'Casas desde 60 m²' },
     { '@type': 'PropertyValue', name: 'Programa', value: 'Proyecto Techo Propio' },
+    {
+      '@type': 'PropertyValue',
+      name: 'Financiamiento',
+      value: 'Techo Propio (AVN) y Nuevo Crédito Mivivienda · Fondo MiVivienda',
+    },
     { '@type': 'PropertyValue', name: 'Oficina de ventas', value: sitio.oficina },
     {
       '@type': 'PropertyValue',
@@ -82,7 +87,7 @@ const jsonLd = {
   ],
   offers: {
     '@type': 'AggregateOffer',
-    priceCurrency: 'USD',
+    priceCurrency: 'PEN',
     lowPrice: PRECIO_MINIMO,
     highPrice: PRECIO_MAXIMO,
     offerCount: TOTAL_LOTES,

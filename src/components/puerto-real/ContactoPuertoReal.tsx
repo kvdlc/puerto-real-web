@@ -52,7 +52,7 @@ export function ContactoPuertoReal() {
             <div className="flex flex-wrap items-center gap-3">
               <SelloPreventa tono="oscuro" />
               <span className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-white/35">
-                09 · Contacto
+                10 · Contacto
               </span>
             </div>
 

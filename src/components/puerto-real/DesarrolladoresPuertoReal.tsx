@@ -37,7 +37,7 @@ export function DesarrolladoresPuertoReal() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <EncabezadoSeccion
-            numero="08"
+            numero="09"
             antetitulo="Desarrolladores"
             titulo="Las marcas detrás del proyecto"
             texto="Puerto Real · Urbanización es un proyecto de Blis Corporation y Mi Primer Hogar Inmobiliaria. Los logos se publican en su versión blanca, tal como aparecen en el flyer del proyecto."

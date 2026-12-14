@@ -2,10 +2,10 @@ import { MONEDA } from '~/config/proyectos'
 
 /**
  * Formatos de la web. La moneda sale de `MONEDA` en `src/config/proyectos.ts`:
- * si el proyecto cambia de dólares a soles, se cambia ahí y nada más.
+ * si el proyecto cambia de moneda, se cambia ahí y nada más.
  *
- * Se usa la convención del arte original (punto de miles y coma decimal):
- * US$ 9.900, 4.932,00 m².
+ * Se usa la convención peruana (punto de miles y coma decimal):
+ * S/ 9.900, 4.932,00 m².
  */
 function agrupar(valor: number, decimales: number): string {
   const [entero = '0', decimalesTexto] = Math.abs(valor).toFixed(decimales).split('.')

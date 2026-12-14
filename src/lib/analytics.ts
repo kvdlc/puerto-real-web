@@ -21,7 +21,7 @@ export function trackLead(data: { nombre: string; proyecto: string }) {
     fbq('track', 'Lead', {
       content_name: `${data.proyecto} · ${data.nombre}`,
       value: 1,
-      currency: 'USD',
+      currency: 'PEN',
     })
   }
 }

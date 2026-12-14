@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest'
 import {
   componerMensajeLead,
   componerMensajeLote,
+  componerMensajeMiVivienda,
   MENSAJE_MAX,
   normalizarPresupuesto,
   normalizarTelefonoPe,
+  PREFIJO_MIVIVIENDA,
 } from './lead'
 
 describe('payload del lead', () => {
@@ -32,5 +34,18 @@ describe('payload del lead', () => {
     expect(componerMensajeLead('  hola  ')).toBe('hola')
     expect(componerMensajeLead('x'.repeat(1200)).length).toBe(MENSAJE_MAX)
     expect(componerMensajeLead(undefined)).toBe('')
+  })
+
+  it('marca el lead de MiVivienda sin perder el prefijo al recortar', () => {
+    expect(PREFIJO_MIVIVIENDA).toContain('MiVivienda')
+    expect(componerMensajeMiVivienda()).toContain(PREFIJO_MIVIVIENDA)
+    expect(componerMensajeMiVivienda(null, 'Ya tengo grupo familiar')).toContain(
+      'Ya tengo grupo familiar',
+    )
+    expect(componerMensajeMiVivienda('B-07')).toContain('Lote de interés: B-07')
+
+    const largo = componerMensajeMiVivienda(null, 'x'.repeat(1200))
+    expect(largo).toHaveLength(MENSAJE_MAX)
+    expect(largo.startsWith(PREFIJO_MIVIVIENDA)).toBe(true)
   })
 })

@@ -146,6 +146,13 @@ try {
     await irA(pagina, 'producto')
     await pagina.screenshot({ path: join(SALIDA, 'producto-desktop.png') })
 
+    await irA(pagina, 'mivivienda')
+    await pagina.screenshot({ path: join(SALIDA, 'mivivienda-desktop.png') })
+    const pasosMivivienda = await pagina.locator('#mivivienda ol li').count()
+    const fuentesMivivienda = await pagina.locator('#mivivienda a[href^="https://www.gob.pe/"]').count()
+    const formularioMivivienda = await pagina.locator('#mivivienda input#pr-mv-nombre').count()
+    const textoMivivienda = await pagina.locator('#mivivienda').innerText()
+
     await irA(pagina, 'servicios')
     await pagina.screenshot({ path: join(SALIDA, 'servicios-desktop.png') })
 
@@ -171,6 +178,7 @@ try {
       ['plano', 'sec-plano.png'],
       ['lotes', 'sec-lotes.png'],
       ['producto', 'sec-producto.png'],
+      ['mivivienda', 'sec-mivivienda.png'],
       ['servicios', 'sec-servicios.png'],
       ['galeria', 'sec-galeria.png'],
       ['ubicacion', 'sec-ubicacion.png'],
@@ -211,6 +219,10 @@ try {
       filas,
       filasB,
       opcionesLote,
+      pasosMivivienda,
+      fuentesMivivienda,
+      formularioMivivienda,
+      miviviendaMuestraAviso: textoMivivienda.includes('La postulación y el otorgamiento dependen del Fondo Mivivienda'),
       loteSeleccionado: panel,
       panelMuestra6620: panelTexto.includes('66,20 m²'),
     }
@@ -227,6 +239,8 @@ try {
     await pagina.screenshot({ path: join(SALIDA, 'plano-tablet.png') })
     await irA(pagina, 'lotes')
     await pagina.screenshot({ path: join(SALIDA, 'lotes-tablet.png') })
+    await irA(pagina, 'mivivienda')
+    await pagina.screenshot({ path: join(SALIDA, 'mivivienda-tablet.png') })
     await irA(pagina, 'contacto')
     await pagina.screenshot({ path: join(SALIDA, 'contacto-tablet.png') })
     const datos = await desborde(pagina)
@@ -258,6 +272,7 @@ try {
       ['plano', 'plano-movil.png'],
       ['lotes', 'lotes-movil.png'],
       ['producto', 'producto-movil.png'],
+      ['mivivienda', 'mivivienda-movil.png'],
       ['servicios', 'servicios-movil.png'],
       ['galeria', 'galeria-movil.png'],
       ['ubicacion', 'ubicacion-movil.png'],
@@ -266,6 +281,12 @@ try {
     ]) {
       if (await irA(pagina, id)) {
         await pagina.screenshot({ path: join(SALIDA, archivo) })
+        if (id === 'mivivienda') {
+          await pagina
+            .locator('#mivivienda')
+            .screenshot({ path: join(SALIDA, 'sec-mivivienda-movil.png') })
+            .catch(() => {})
+        }
         if (id === 'plano') {
           await pagina.evaluate(() => {
             const contenedor = document.querySelector('#plano .scroll-fino')

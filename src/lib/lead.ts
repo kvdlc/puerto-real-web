@@ -44,3 +44,22 @@ export function componerMensajeLote(lote?: string | null, mensaje?: string | nul
   }
   return componerMensajeLead(texto || 'Consulta por los lotes en preventa de Puerto Real.')
 }
+
+/** Marca visible en el CRM: el lead pidió asesoría de MiVivienda. */
+export const PREFIJO_MIVIVIENDA = 'Interés: MiVivienda (Techo Propio / Nuevo Crédito).'
+
+/**
+ * Mensaje del formulario de MiVivienda. El prefijo va primero para que
+ * sobreviva al recorte de `MENSAJE_MAX`; si hay lote, se conserva.
+ */
+export function componerMensajeMiVivienda(
+  lote?: string | null,
+  mensaje?: string | null,
+): string {
+  const texto = (mensaje ?? '').trim()
+  const partes = [PREFIJO_MIVIVIENDA]
+  if (lote) partes.push(`Lote de interés: ${lote}.`)
+  if (texto) partes.push(texto)
+  else if (!lote) partes.push('Solicita asesoría para postular al Fondo MiVivienda.')
+  return componerMensajeLead(partes.join(' '))
+}

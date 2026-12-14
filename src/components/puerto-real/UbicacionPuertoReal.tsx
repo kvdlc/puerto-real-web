@@ -29,7 +29,7 @@ export function UbicacionPuertoReal() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <EncabezadoSeccion
-            numero="07"
+            numero="08"
             antetitulo="Ubicación"
             titulo="Pimentel, Chiclayo"
             texto="Puerto Real se ubica en el distrito de Pimentel, provincia de Chiclayo, región Lambayeque. La oficina de ventas atiende en Av. Sáenz Peña #426, Chiclayo."

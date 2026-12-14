@@ -10,6 +10,7 @@ const ENLACES = [
   { href: '#plano', label: 'Plano interactivo' },
   { href: '#lotes', label: 'Lotes y precios' },
   { href: '#producto', label: 'La casa' },
+  { href: '#mivivienda', label: 'MiVivienda' },
   { href: '#servicios', label: 'Servicios' },
   { href: '#galeria', label: 'Galería' },
   { href: '#ubicacion', label: 'Ubicación' },
@@ -143,7 +144,7 @@ export function FooterPuertoReal() {
             <a href="/politica-de-privacidad" className="transition-colors hover:text-white">
               Política de privacidad
             </a>
-            <span>Precios en US$ sujetos a variación y disponibilidad.</span>
+            <span>Precios en S/ sujetos a variación y disponibilidad.</span>
           </div>
         </div>
       </div>
