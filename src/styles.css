@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------
+ * Tipografías de marca, servidas desde el propio sitio (sin CDN).
+ * Bebas Neue para números y titulares condensados; Montserrat para texto.
+ * ---------------------------------------------------------------------- */
+@font-face {
+  font-family: "Bebas Neue";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/bebas-neue-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  /* ---------------------------------------------------------------------
+   * Puerto Real · Urbanización
+   * Teal de marca, ámbar del sol, crema de lote, verde de recreación.
+   * ------------------------------------------------------------------- */
+  --color-pr-teal: #0b7f92;
+  --color-pr-teal-oscuro: #086474;
+  --color-pr-teal-profundo: #06414c;
+  --color-pr-teal-noche: #042a32;
+  --color-pr-teal-suave: #e6f1f3;
+  --color-pr-teal-linea: #bcd8dd;
+  --color-pr-ambar: #fab216;
+  --color-pr-ambar-claro: #ffc94d;
+  --color-pr-ambar-suave: #fff4d9;
+  --color-pr-ambar-texto: #93610a;
+  --color-pr-crema: #feefd0;
+  --color-pr-crema-oscura: #f2dba8;
+  --color-pr-verde: #659b30;
+  --color-pr-verde-oscuro: #4b7822;
+  --color-pr-verde-suave: #edf4e3;
+  --color-pr-vial: #373636;
+  --color-pr-tinta: #1c2b2e;
+  --color-pr-texto: #4d5b5d;
+  --color-pr-papel: #faf7ef;
+  --color-pr-hueso: #fdfcf8;
+  --color-pr-linea: #e4dfd2;
+  --color-pr-blanco: #ffffff;
+  --color-wa: #25d366;
+
+  --font-display: "Bebas Neue", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-body: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-cinta: cinta 52s linear infinite;
+  --animate-flotar: flotar 7s ease-in-out infinite;
+  --animate-pulso-suave: pulso-suave 2.8s ease-in-out infinite;
+
+  @keyframes cinta {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes flotar {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  @keyframes pulso-suave {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(250, 178, 22, 0.55);
+    }
+    60% {
+      box-shadow: 0 0 0 12px rgba(250, 178, 22, 0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-pr-teal) var(--color-pr-papel);
+  }
+
+  body {
+    @apply bg-pr-papel font-body text-pr-texto antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-pr-tinta;
+    font-weight: 400;
+    letter-spacing: 0.012em;
+  }
+
+  ::selection {
+    @apply bg-pr-ambar/70 text-pr-tinta;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-pr-papel);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-pr-teal);
+    border-radius: 8px;
+    border: 2px solid var(--color-pr-papel);
+  }
+}
+
+@layer components {
+  .titulo-seccion {
+    @apply font-display text-[clamp(2.5rem,5.4vw,4.7rem)] uppercase leading-[0.9] tracking-[0.008em];
+  }
+
+  .texto-balanceado {
+    text-wrap: balance;
+  }
+
+  .etiqueta {
+    @apply inline-flex items-center gap-2 font-body text-[10px] font-bold uppercase tracking-[0.22em] sm:text-[11px];
+  }
+
+  .etiqueta::before {
+    content: "";
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .etiqueta--sin-linea::before {
+    display: none;
+  }
+
+  /* Sello de preventa: ámbar sobre borde oscuro, con sombra desplazada. */
+  .sello {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--color-pr-tinta) 55%, transparent);
+    background: var(--color-pr-ambar);
+    padding: 0.7rem 1.05rem;
+    color: var(--color-pr-tinta);
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    box-shadow: 5px 5px 0 color-mix(in srgb, var(--color-pr-tinta) 28%, transparent);
+  }
+
+  .sello--oscuro {
+    border-color: color-mix(in srgb, var(--color-pr-ambar) 80%, transparent);
+    box-shadow: 5px 5px 0 color-mix(in srgb, var(--color-pr-ambar) 26%, transparent);
+  }
+
+  /* Retícula de plano: líneas finas de teal sobre el papel. */
+  .fondo-grilla {
+    background-image: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-pr-teal) 7%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-pr-teal) 7%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 64px 64px;
+  }
+
+  .fondo-grilla-oscura {
+    background-image: linear-gradient(
+        to right,
+        color-mix(in srgb, white 6%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, color-mix(in srgb, white 6%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .fondo-olas {
+    background-image: radial-gradient(
+        820px 420px at 88% -8%,
+        color-mix(in srgb, var(--color-pr-ambar) 18%, transparent),
+        transparent 66%
+      ),
+      radial-gradient(
+        760px 460px at 2% 104%,
+        color-mix(in srgb, var(--color-pr-teal) 16%, transparent),
+        transparent 70%
+      );
+  }
+
+  .scroll-fino {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-pr-ambar) 75%, transparent) transparent;
+  }
+
+  .scroll-fino::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .scroll-fino::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-pr-ambar) 75%, transparent);
+  }
+
+  .fila-tabla:hover {
+    background: color-mix(in srgb, var(--color-pr-ambar) 10%, var(--color-pr-blanco));
+  }
+
+  .wa-flotante {
+    transition: opacity 0.2s ease;
+  }
+
+  .menu-movil-abierto .wa-flotante {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  /* Área táctil ampliada de los hotspots del plano, sin agrandar el punto visible. */
+  .hotspot-lote::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  .linea-discontinua {
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-pr-teal) 55%, transparent) 0 45%,
+      transparent 45% 100%
+    );
+    background-size: 1px 10px;
+    background-repeat: repeat-y;
+  }
+
+  .cinta {
+    animation: var(--animate-cinta);
+  }
+}
+
+@layer utilities {
+  .sombra-plano {
+    box-shadow: 0 26px 80px -52px color-mix(in srgb, var(--color-pr-teal-noche) 65%, transparent);
+  }
+
+  .sombra-fuerte {
+    box-shadow: 0 40px 110px -55px color-mix(in srgb, var(--color-pr-teal-noche) 85%, transparent);
+  }
+
+  .texto-ambar {
+    background: linear-gradient(
+      100deg,
+      var(--color-pr-ambar) 0%,
+      var(--color-pr-ambar-claro) 48%,
+      var(--color-pr-ambar) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .borde-ambar-suave {
+    border-color: color-mix(in srgb, var(--color-pr-ambar) 42%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
